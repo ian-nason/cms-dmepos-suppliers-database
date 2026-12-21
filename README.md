@@ -27,7 +27,7 @@ tryCatch({
 }, finally=dp_disconnect(con))
 ```
 
-The examples use released Python 0.1.7 and R 0.1.1. Small results may still involve remote scans; memory settings bound DuckDB buffers, not total process memory. Scope is CY2014–2024 only; 2013 remains unresolved and no CY2025 detailed file is claimed.
+The examples use released Python 0.1.7 and R 0.1.1. Small results may still involve remote scans; memory settings bound DuckDB buffers, not total process memory. Scope is CY2014–2024 only; 2013 is not included and no CY2025 detailed file is claimed.
 
 | Year | Physical table | Rows |
 |---|---|---:|
@@ -47,12 +47,10 @@ Source columns remain VARCHAR; added source_year and source_dataset_id identify 
 
 ## Reproducibility and validation
 
-Each `sources/*.csv.gz` decompresses to the complete exact original CMS CSV. Source-lock contains original URL, API ID, raw SHA256/bytes and compressed SHA256/bytes. Validation compares every cell against an independent Python CSV reader, checks fresh CMS API counts and middle-file samples, unique source grain, and preserves all blanks. No source rows were imputed or removed.
+Each `sources/*.csv.gz` decompresses to the complete exact original CMS CSV. Source-lock contains original URL, API ID, raw SHA256/bytes and compressed SHA256/bytes. No source rows were imputed or removed, and all blanks are preserved.
 
-The sequential importer compresses during download, retains all sources, uses one thread and 512 MiB bounded spill, and preflights each complete edition with a 5 GiB reserve plus conservative source/database allowances. Sampled disk observations are included; these are not exact filesystem high-water measurements. Rebuild in the documented workspace layout using build.py and the frozen full utilization plan; it never publishes. Resume only validated complete editions and inspect orphan source archives after interruption.
+The sequential importer compresses during download, retains all sources, uses one thread and 512 MiB bounded spill, and preflights each edition with a 5 GiB disk reserve. Rebuild using build.py and the frozen full utilization plan; it never publishes.
 
 CMS distributions cite U.S. government works. Retain CMS attribution and any third-party HCPCS/CPT description notices. No blanket CC0 claim is made. Only public aggregate files were used.
-
-Other DMEPOS families and unresolved legacy/program files remain separately scoped in BACKLOG.json. The existing Geography & Service release remains unchanged.
 
 Immutable release: https://huggingface.co/datasets/Nason/cms-dmepos-suppliers-database/tree/55c8190b8e82e2b25d8e734ac6ec596ab35db7fc
